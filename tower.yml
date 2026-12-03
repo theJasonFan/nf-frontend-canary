@@ -1,0 +1,3 @@
+reports:
+  summary.txt:
+    display: "Greeting summary"
