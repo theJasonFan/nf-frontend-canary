@@ -3,10 +3,10 @@
   "title": "nf-frontend-canary parameters",
   "type": "object",
   "$defs": {
-    "input_output_options": {
-      "title": "Input and output",
+    "input_options": {
+      "title": "Input",
       "type": "object",
-      "required": ["input", "outdir"],
+      "required": ["input"],
       "properties": {
         "input": {
           "type": "string",
@@ -14,11 +14,6 @@
           "pattern": "^\\S+\\.(csv|tsv)$",
           "schema": "assets/schema_input.json",
           "description": "Samplesheet, one row per sample."
-        },
-        "outdir": {
-          "type": "string",
-          "format": "directory-path",
-          "description": "Folder that receives the results."
         }
       }
     },
@@ -35,7 +30,7 @@
     }
   },
   "allOf": [
-    { "$ref": "#/$defs/input_output_options" },
+    { "$ref": "#/$defs/input_options" },
     { "$ref": "#/$defs/test_options" }
   ]
 }
