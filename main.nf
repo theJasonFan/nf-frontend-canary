@@ -17,9 +17,7 @@ GREETING_EOF
     """
 }
 
-process PUBLISH {
-    publishDir params.outdir, mode: 'copy'
-
+process SUMMARIZE {
     input:
     path greetings
 
@@ -41,6 +39,7 @@ process FAIL {
 }
 
 workflow {
+    main:
     if (params.fail) {
         FAIL()
     }
@@ -48,5 +47,15 @@ workflow {
         .splitCsv(header: true, sep: params.input.endsWith('.tsv') ? '\t' : ',')
         .map { row -> tuple(row.sample, row.greeting) }
     ch_greetings = GREET(ch_samples)
-    PUBLISH(ch_greetings.collect())
+    ch_summary = SUMMARIZE(ch_greetings.collect())
+
+    publish:
+    summary = ch_summary
+}
+
+output {
+    summary {
+        path '.'
+        mode 'copy'
+    }
 }
